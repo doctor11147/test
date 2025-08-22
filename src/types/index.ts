@@ -1,31 +1,31 @@
 // 任务优先级枚举
 export enum TaskPriority {
-  IMPORTANT_URGENT = "important-urgent",
-  IMPORTANT_NOT_URGENT = "important-not-urgent",
-  NOT_IMPORTANT_URGENT = "not-important-urgent",
-  NOT_IMPORTANT_NOT_URGENT = "not-important-not-urgent",
+  IMPORTANT_URGENT = 'important-urgent',
+  IMPORTANT_NOT_URGENT = 'important-not-urgent',
+  NOT_IMPORTANT_URGENT = 'not-important-urgent',
+  NOT_IMPORTANT_NOT_URGENT = 'not-important-not-urgent',
 }
 
 // 任务状态枚举
 export enum TaskStatus {
-  PENDING = "pending",
-  IN_PROGRESS = "in-progress",
-  COMPLETED = "completed",
-  CANCELLED = "cancelled",
+  PENDING = 'pending',
+  IN_PROGRESS = 'in-progress',
+  COMPLETED = 'completed',
+  CANCELLED = 'cancelled',
 }
 
 // 任务责任类型枚举
 export enum TaskResponsibility {
-  RESPONSIBLE = "负责",
-  PARTICIPATE = "参与",
-  CONCERN = "关注",
+  RESPONSIBLE = '负责',
+  PARTICIPATE = '参与',
+  CONCERN = '关注',
 }
 
 // 提醒方式枚举
 export enum ReminderMethod {
-  SYSTEM = "system",
-  EMAIL = "email",
-  SMS = "sms",
+  SYSTEM = 'system',
+  EMAIL = 'email',
+  SMS = 'sms',
 }
 
 // 任务接口
@@ -207,7 +207,7 @@ export interface CreateTaskData {
   assignee: string;
   members: string[];
   dueDate: string;
-  subtasks?: Omit<SubTask, "id" | "createdAt">[];
+  subtasks?: Omit<SubTask, 'id' | 'createdAt'>[];
 }
 
 // 任务更新数据接口

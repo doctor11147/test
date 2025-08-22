@@ -24,10 +24,10 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { h, ref } from "vue";
-import { CrownOutlined, HomeOutlined } from "@ant-design/icons-vue";
-import { MenuProps } from "ant-design-vue";
-import { useRouter } from "vue-router";
+import { h, ref } from 'vue';
+import { CrownOutlined, HomeOutlined } from '@ant-design/icons-vue';
+import { MenuProps } from 'ant-design-vue';
+import { useRouter } from 'vue-router';
 
 const router = useRouter();
 //点击菜单后的路由跳转事件
@@ -36,41 +36,37 @@ const doMenuClick = ({ key }: { key: string }) => {
     path: key,
   });
 };
-const current = ref<string[]>(["mail"]);
+const current = ref<string[]>(['mail']);
 router.afterEach((to) => {
   current.value = [to.path];
 });
-const items = ref<MenuProps["items"]>([
+const items = ref<MenuProps['items']>([
   {
-    key: "/",
+    key: '/',
     icon: () => h(HomeOutlined),
-    label: "主页",
-    title: "主页",
+    label: '主页',
+    title: '主页',
   },
   {
-    key: "/user/login",
-    label: "用户登录",
-    title: "用户登录",
+    key: '/user/login',
+    label: '用户登录',
+    title: '用户登录',
   },
   {
-    key: "/user/register",
-    label: "用户注册",
-    title: "用户注册",
+    key: '/user/register',
+    label: '用户注册',
+    title: '用户注册',
   },
   {
-    key: "/admin/userMange",
+    key: '/admin/userMange',
     icon: () => h(CrownOutlined),
-    label: "用户管理",
-    title: "用户管理",
+    label: '用户管理',
+    title: '用户管理',
   },
   {
-    key: "others",
-    label: h(
-      "a",
-      { href: "https://www.codefather.cn", target: "_blank" },
-      "编程导航"
-    ),
-    title: "编程导航",
+    key: 'others',
+    label: h('a', { href: 'https://www.codefather.cn', target: '_blank' }, '编程导航'),
+    title: '编程导航',
   },
 ]);
 </script>

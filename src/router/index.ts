@@ -1,53 +1,53 @@
-import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
-import TaskManagementView from "../views/TaskManagementView.vue";
-import TaskListView from "../views/TaskListView.vue";
-import TaskDetailView from "../views/TaskDetailView.vue";
-import ReminderSettingsView from "../views/ReminderSettingsView.vue";
-import StatisticsView from "../views/StatisticsView.vue";
+import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router';
+import TaskManagementView from '../views/TaskManagementView.vue';
+import TaskListView from '../views/TaskListView.vue';
+import TaskDetailView from '../views/TaskDetailView.vue';
+import ReminderSettingsView from '../views/ReminderSettingsView.vue';
+import StatisticsView from '../views/StatisticsView.vue';
 
 const routes: Array<RouteRecordRaw> = [
   {
-    path: "/",
-    redirect: "/task-management",
+    path: '/',
+    redirect: '/task-management',
   },
   {
-    path: "/task-management",
-    name: "taskManagement",
+    path: '/task-management',
+    name: 'taskManagement',
     component: TaskManagementView,
   },
   {
-    path: "/task-list",
-    name: "taskList",
+    path: '/task-list',
+    name: 'taskList',
     component: TaskListView,
   },
   {
-    path: "/task-detail/:id",
-    name: "taskDetail",
+    path: '/task-detail/:id',
+    name: 'taskDetail',
     component: TaskDetailView,
   },
   {
-    path: "/reminder-settings",
-    name: "reminderSettings",
+    path: '/reminder-settings',
+    name: 'reminderSettings',
     component: ReminderSettingsView,
   },
   {
-    path: "/statistics",
-    name: "statistics",
+    path: '/statistics',
+    name: 'statistics',
     component: StatisticsView,
   },
   {
-    path: "/user/login",
-    name: "userLogin",
+    path: '/user/login',
+    name: 'userLogin',
     component: TaskManagementView,
   },
   {
-    path: "/user/register",
-    name: "userRegister",
+    path: '/user/register',
+    name: 'userRegister',
     component: TaskManagementView,
   },
   {
-    path: "/admin/userMange",
-    name: "adminUserMange",
+    path: '/admin/userMange',
+    name: 'adminUserMange',
     component: TaskManagementView,
   },
 ];

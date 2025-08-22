@@ -45,15 +45,9 @@
         <div class="setting-item">
           <label class="setting-label">提醒方式:</label>
           <div class="reminder-methods">
-            <a-checkbox v-model:checked="reminderMethods.system">
-              系统提醒
-            </a-checkbox>
-            <a-checkbox v-model:checked="reminderMethods.email">
-              邮件提醒
-            </a-checkbox>
-            <a-checkbox v-model:checked="reminderMethods.sms">
-              短信提醒
-            </a-checkbox>
+            <a-checkbox v-model:checked="reminderMethods.system"> 系统提醒 </a-checkbox>
+            <a-checkbox v-model:checked="reminderMethods.email"> 邮件提醒 </a-checkbox>
+            <a-checkbox v-model:checked="reminderMethods.sms"> 短信提醒 </a-checkbox>
           </div>
         </div>
 
@@ -74,11 +68,7 @@
             placeholder="搜索任务名称..."
             style="width: 300px"
           />
-          <a-button
-            type="primary"
-            style="margin-left: 8px"
-            @click="searchReminders"
-          >
+          <a-button type="primary" style="margin-left: 8px" @click="searchReminders">
             搜索
           </a-button>
         </div>
@@ -97,9 +87,7 @@
                 <a @click="viewTask(record)">{{ record.taskName }}</a>
               </template>
               <template v-else-if="column.key === 'reminderMethod'">
-                <a @click="editReminderMethod(record)">{{
-                  record.reminderMethod
-                }}</a>
+                <a @click="editReminderMethod(record)">{{ record.reminderMethod }}</a>
               </template>
               <template v-else-if="column.key === 'action'">
                 <a @click="openEditReminder(record)">编辑</a>
@@ -136,13 +124,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import dayjs from "dayjs";
-import { useRouter } from "vue-router";
-import { Modal, message } from "ant-design-vue";
+import { ref, computed } from 'vue';
+import dayjs from 'dayjs';
+import { useRouter } from 'vue-router';
+import { Modal, message } from 'ant-design-vue';
 
 // 提醒时间设置
-const dailyReminderTime = ref(dayjs("08:00", "HH:mm"));
+const dailyReminderTime = ref(dayjs('08:00', 'HH:mm'));
 const daysBeforeDeadline = ref(1);
 const hoursBeforeDeadline = ref(1);
 
@@ -153,33 +141,33 @@ const reminderMethods = ref({
 });
 
 // 搜索关键词
-const searchKeyword = ref("");
+const searchKeyword = ref('');
 const router = useRouter();
 
 // 表格列定义
 const columns = [
   {
-    title: "任务名称",
-    dataIndex: "taskName",
-    key: "taskName",
-    width: "40%",
+    title: '任务名称',
+    dataIndex: 'taskName',
+    key: 'taskName',
+    width: '40%',
   },
   {
-    title: "当前提醒时间",
-    dataIndex: "currentReminderTime",
-    key: "currentReminderTime",
-    width: "30%",
+    title: '当前提醒时间',
+    dataIndex: 'currentReminderTime',
+    key: 'currentReminderTime',
+    width: '30%',
   },
   {
-    title: "提醒方式",
-    dataIndex: "reminderMethod",
-    key: "reminderMethod",
-    width: "20%",
+    title: '提醒方式',
+    dataIndex: 'reminderMethod',
+    key: 'reminderMethod',
+    width: '20%',
   },
   {
-    title: "操作",
-    key: "action",
-    width: "10%",
+    title: '操作',
+    key: 'action',
+    width: '10%',
   },
 ];
 
@@ -187,15 +175,15 @@ const columns = [
 const allReminders = ref([
   {
     id: 1,
-    taskName: "撰写教研活动计划草案",
-    currentReminderTime: "每日8:00、截止前1天",
-    reminderMethod: "系统提醒",
+    taskName: '撰写教研活动计划草案',
+    currentReminderTime: '每日8:00、截止前1天',
+    reminderMethod: '系统提醒',
   },
   {
     id: 2,
     taskName: '"课程安排表"汇总',
-    currentReminderTime: "每日8:00、截止前1天",
-    reminderMethod: "邮件提醒",
+    currentReminderTime: '每日8:00、截止前1天',
+    reminderMethod: '邮件提醒',
   },
 ]);
 
@@ -206,8 +194,8 @@ const filteredReminders = computed(() => {
 });
 
 const saveSettings = () => {
-  console.log("保存提醒设置:", {
-    dailyReminderTime: dailyReminderTime.value.format("HH:mm"),
+  console.log('保存提醒设置:', {
+    dailyReminderTime: dailyReminderTime.value.format('HH:mm'),
     daysBeforeDeadline: daysBeforeDeadline.value,
     hoursBeforeDeadline: hoursBeforeDeadline.value,
     reminderMethods: reminderMethods.value,
@@ -227,17 +215,16 @@ interface ReminderRecord {
 }
 
 const viewTask = () => {
-  router.push("/task-detail/1");
+  router.push('/task-detail/1');
 };
 
 const editReminderMethod = (record: ReminderRecord) => {
   Modal.confirm({
-    title: "修改提醒方式",
-    content: "暂以切换为系统提醒作为示例",
+    title: '修改提醒方式',
+    content: '暂以切换为系统提醒作为示例',
     onOk: () => {
-      record.reminderMethod =
-        record.reminderMethod === "系统提醒" ? "邮件提醒" : "系统提醒";
-      message.success("提醒方式已切换");
+      record.reminderMethod = record.reminderMethod === '系统提醒' ? '邮件提醒' : '系统提醒';
+      message.success('提醒方式已切换');
     },
   });
 };
@@ -250,12 +237,10 @@ const openEditReminder = (record: ReminderRecord) => {
 };
 const saveReminderEdit = () => {
   if (!editingReminder.value) return;
-  const idx = allReminders.value.findIndex(
-    (r) => r.id === editingReminder.value?.id
-  );
+  const idx = allReminders.value.findIndex((r) => r.id === editingReminder.value?.id);
   if (idx !== -1) {
     allReminders.value[idx] = { ...editingReminder.value };
-    message.success("提醒已更新");
+    message.success('提醒已更新');
   }
   isEditReminderOpen.value = false;
 };

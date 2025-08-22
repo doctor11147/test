@@ -27,9 +27,7 @@
           </div>
           <div class="info-item">
             <span class="info-label">成员:</span>
-            <span class="info-value link">{{
-              (currentTask?.members || []).join("、")
-            }}</span>
+            <span class="info-value link">{{ (currentTask?.members || []).join('、') }}</span>
           </div>
           <div class="info-item">
             <span class="info-label">时间:</span>
@@ -51,9 +49,7 @@
                 stroke-color="#1890ff"
                 style="flex: 1; margin-right: 8px"
               />
-              <span class="progress-text"
-                >{{ currentTask?.progress || 0 }}%</span
-              >
+              <span class="progress-text">{{ currentTask?.progress || 0 }}%</span>
             </div>
           </div>
           <div class="info-item">
@@ -75,23 +71,13 @@
                 :checked="subtask.completed"
                 @change="toggleSubtask(subtask.id as number)"
               />
-              <span
-                class="subtask-title"
-                :class="{ completed: subtask.completed }"
-              >
+              <span class="subtask-title" :class="{ completed: subtask.completed }">
                 {{ subtask.title }}
               </span>
-              <span class="subtask-assignees">{{
-                (subtask.assignees || []).join("、")
-              }}</span>
+              <span class="subtask-assignees">{{ (subtask.assignees || []).join('、') }}</span>
             </div>
           </div>
-          <a-button
-            type="dashed"
-            block
-            style="margin-top: 16px"
-            @click="openSubtaskModal"
-          >
+          <a-button type="dashed" block style="margin-top: 16px" @click="openSubtaskModal">
             <template #icon>
               <PlusOutlined />
             </template>
@@ -134,18 +120,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from "vue";
-import { useRouter, useRoute } from "vue-router";
-import {
-  LeftOutlined,
-  CheckCircleOutlined,
-  PlusOutlined,
-} from "@ant-design/icons-vue";
-import { useTaskStore } from "@/store/useTaskStore";
+import { ref, onMounted, computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { LeftOutlined, CheckCircleOutlined, PlusOutlined } from '@ant-design/icons-vue';
+import { useTaskStore } from '@/store/useTaskStore';
 
 const router = useRouter();
 const route = useRoute();
-const activeTab = ref("operations");
+const activeTab = ref('operations');
 const taskStore = useTaskStore();
 
 const currentTask = computed(() => {
@@ -157,68 +139,68 @@ const currentTask = computed(() => {
 const activityLogs = ref([
   {
     id: 1,
-    time: "5月11日 15:00",
-    user: "王五",
+    time: '5月11日 15:00',
+    user: '王五',
     action: '完成了子任务"整理往年数据"',
     file: null,
   },
   {
     id: 2,
-    time: "5月11日 08:00",
-    user: "李四",
-    action: "修改任务进度为50%",
+    time: '5月11日 08:00',
+    user: '李四',
+    action: '修改任务进度为50%',
     file: null,
   },
   {
     id: 3,
-    time: "5月10日 09:00",
-    user: "张三",
-    action: "上传文件",
-    file: "往年教研安排.docx",
+    time: '5月10日 09:00',
+    user: '张三',
+    action: '上传文件',
+    file: '往年教研安排.docx',
   },
   {
     id: 4,
-    time: "5月09日 08:05",
-    user: "谭满",
+    time: '5月09日 08:05',
+    user: '谭满',
     action: '添加了子任务"整理往年教研…"',
     file: null,
   },
   {
     id: 5,
-    time: "5月09日 08:03",
-    user: "谭满",
+    time: '5月09日 08:03',
+    user: '谭满',
     action: '添加了子任务"完成草案第一…"',
     file: null,
   },
   {
     id: 6,
-    time: "5月09日 08:00",
-    user: "谭满",
-    action: "创建了此任务",
+    time: '5月09日 08:00',
+    user: '谭满',
+    action: '创建了此任务',
     file: null,
   },
 ]);
 
 const priorityText = computed(() => {
   const p = currentTask.value?.priority;
-  if (p === "important-urgent") return "重要紧急";
-  if (p === "important-not-urgent") return "重要不紧急";
-  if (p === "not-important-urgent") return "不重要紧急";
-  if (p === "not-important-not-urgent") return "不重要不紧急";
-  return "";
+  if (p === 'important-urgent') return '重要紧急';
+  if (p === 'important-not-urgent') return '重要不紧急';
+  if (p === 'not-important-urgent') return '不重要紧急';
+  if (p === 'not-important-not-urgent') return '不重要不紧急';
+  return '';
 });
 
 const getPriorityColor = () => {
   const t = priorityText.value;
-  return t === "重要紧急"
-    ? "red"
-    : t === "重要不紧急"
-    ? "orange"
-    : t === "不重要紧急"
-    ? "blue"
-    : t === "不重要不紧急"
-    ? "green"
-    : "default";
+  return t === '重要紧急'
+    ? 'red'
+    : t === '重要不紧急'
+    ? 'orange'
+    : t === '不重要紧急'
+    ? 'blue'
+    : t === '不重要不紧急'
+    ? 'green'
+    : 'default';
 };
 
 const toggleSubtask = (subtaskId: number) => {
@@ -227,22 +209,22 @@ const toggleSubtask = (subtaskId: number) => {
 };
 
 const goBack = () => {
-  router.push("/task-management");
+  router.push('/task-management');
 };
 
 onMounted(() => {
   const taskId = Number(route.params.id);
   if (!taskStore.getTaskById(taskId)) {
     // 如果任务不存在，返回列表
-    router.push("/task-management");
+    router.push('/task-management');
   }
 });
 
 // 添加子任务弹窗
 const isSubtaskModalOpen = ref(false);
-const newSubtaskTitle = ref("");
+const newSubtaskTitle = ref('');
 const openSubtaskModal = () => {
-  newSubtaskTitle.value = "";
+  newSubtaskTitle.value = '';
   isSubtaskModalOpen.value = true;
 };
 const addSubtask = () => {

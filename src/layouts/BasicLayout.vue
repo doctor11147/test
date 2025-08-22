@@ -22,31 +22,20 @@
         </div>
 
         <!-- 导航菜单 -->
-        <a-menu
-          v-model:selectedKeys="selectedKeys"
-          mode="inline"
-          theme="dark"
-          class="sidebar-menu"
-        >
+        <a-menu v-model:selectedKeys="selectedKeys" mode="inline" theme="dark" class="sidebar-menu">
           <a-menu-item key="task-list" @click="navigateTo('/task-list')">
             <template #icon>
               <CalendarOutlined />
             </template>
             <span>任务列表</span>
           </a-menu-item>
-          <a-menu-item
-            key="task-management"
-            @click="navigateTo('/task-management')"
-          >
+          <a-menu-item key="task-management" @click="navigateTo('/task-management')">
             <template #icon>
               <UnorderedListOutlined />
             </template>
             <span>任务管理</span>
           </a-menu-item>
-          <a-menu-item
-            key="reminder-settings"
-            @click="navigateTo('/reminder-settings')"
-          >
+          <a-menu-item key="reminder-settings" @click="navigateTo('/reminder-settings')">
             <template #icon>
               <BellOutlined />
             </template>
@@ -72,37 +61,37 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
-import { useRouter, useRoute } from "vue-router";
+import { ref, watch } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
 import {
   CalendarOutlined,
   UnorderedListOutlined,
   BellOutlined,
   LineChartOutlined,
   UserOutlined,
-} from "@ant-design/icons-vue";
+} from '@ant-design/icons-vue';
 
 const router = useRouter();
 const route = useRoute();
 
 const collapsed = ref(false);
-const selectedKeys = ref<string[]>(["task-management"]);
+const selectedKeys = ref<string[]>(['task-management']);
 
 // 根据当前路由设置选中的菜单项
 watch(
   () => route.path,
   (newPath) => {
-    if (newPath.includes("task-list")) {
-      selectedKeys.value = ["task-list"];
-    } else if (newPath.includes("task-management")) {
-      selectedKeys.value = ["task-management"];
-    } else if (newPath.includes("reminder-settings")) {
-      selectedKeys.value = ["reminder-settings"];
-    } else if (newPath.includes("statistics")) {
-      selectedKeys.value = ["statistics"];
+    if (newPath.includes('task-list')) {
+      selectedKeys.value = ['task-list'];
+    } else if (newPath.includes('task-management')) {
+      selectedKeys.value = ['task-management'];
+    } else if (newPath.includes('reminder-settings')) {
+      selectedKeys.value = ['reminder-settings'];
+    } else if (newPath.includes('statistics')) {
+      selectedKeys.value = ['statistics'];
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const navigateTo = (path: string) => {

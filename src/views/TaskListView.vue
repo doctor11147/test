@@ -16,11 +16,7 @@
       <div class="filter-section">
         <a-row :gutter="16">
           <a-col :span="6">
-            <a-select
-              v-model:value="statusFilter"
-              placeholder="状态筛选"
-              style="width: 100%"
-            >
+            <a-select v-model:value="statusFilter" placeholder="状态筛选" style="width: 100%">
               <a-select-option value="">全部状态</a-select-option>
               <a-select-option value="pending">待处理</a-select-option>
               <a-select-option value="in-progress">进行中</a-select-option>
@@ -28,32 +24,16 @@
             </a-select>
           </a-col>
           <a-col :span="6">
-            <a-select
-              v-model:value="priorityFilter"
-              placeholder="优先级筛选"
-              style="width: 100%"
-            >
+            <a-select v-model:value="priorityFilter" placeholder="优先级筛选" style="width: 100%">
               <a-select-option value="">全部优先级</a-select-option>
-              <a-select-option value="important-urgent"
-                >重要紧急</a-select-option
-              >
-              <a-select-option value="important-not-urgent"
-                >重要不紧急</a-select-option
-              >
-              <a-select-option value="not-important-urgent"
-                >不重要紧急</a-select-option
-              >
-              <a-select-option value="not-important-not-urgent"
-                >不重要不紧急</a-select-option
-              >
+              <a-select-option value="important-urgent">重要紧急</a-select-option>
+              <a-select-option value="important-not-urgent">重要不紧急</a-select-option>
+              <a-select-option value="not-important-urgent">不重要紧急</a-select-option>
+              <a-select-option value="not-important-not-urgent">不重要不紧急</a-select-option>
             </a-select>
           </a-col>
           <a-col :span="6">
-            <a-select
-              v-model:value="assigneeFilter"
-              placeholder="负责人筛选"
-              style="width: 100%"
-            >
+            <a-select v-model:value="assigneeFilter" placeholder="负责人筛选" style="width: 100%">
               <a-select-option value="">全部负责人</a-select-option>
               <a-select-option value="谭满">谭满</a-select-option>
               <a-select-option value="张三">张三</a-select-option>
@@ -62,9 +42,7 @@
           </a-col>
           <a-col :span="6">
             <a-button type="primary" @click="applyFilters"> 筛选 </a-button>
-            <a-button style="margin-left: 8px" @click="resetFilters">
-              重置
-            </a-button>
+            <a-button style="margin-left: 8px" @click="resetFilters"> 重置 </a-button>
           </a-col>
         </a-row>
       </div>
@@ -98,9 +76,7 @@
                 size="small"
                 stroke-color="#1890ff"
               />
-              <span style="margin-left: 8px; font-size: 12px"
-                >{{ record.progress }}%</span
-              >
+              <span style="margin-left: 8px; font-size: 12px">{{ record.progress }}%</span>
             </template>
             <template v-else-if="column.key === 'action'">
               <a-space>
@@ -120,25 +96,13 @@
         cancel-text="取消"
         @ok="handleSave"
       >
-        <a-form
-          :model="formState"
-          :label-col="{ span: 5 }"
-          :wrapper-col="{ span: 19 }"
-        >
+        <a-form :model="formState" :label-col="{ span: 5 }" :wrapper-col="{ span: 19 }">
           <a-form-item label="任务名称">
-            <a-input
-              v-model:value="formState.title"
-              placeholder="请输入任务名称"
-            />
+            <a-input v-model:value="formState.title" placeholder="请输入任务名称" />
           </a-form-item>
           <a-form-item label="优先级">
-            <a-select
-              v-model:value="formState.priority"
-              placeholder="选择优先级"
-            >
-              <a-select-option :value="TaskPriority.IMPORTANT_URGENT"
-                >重要紧急</a-select-option
-              >
+            <a-select v-model:value="formState.priority" placeholder="选择优先级">
+              <a-select-option :value="TaskPriority.IMPORTANT_URGENT">重要紧急</a-select-option>
               <a-select-option :value="TaskPriority.IMPORTANT_NOT_URGENT"
                 >重要不紧急</a-select-option
               >
@@ -152,25 +116,16 @@
           </a-form-item>
           <a-form-item label="状态">
             <a-select v-model:value="formState.status" placeholder="选择状态">
-              <a-select-option :value="TaskStatus.PENDING"
-                >待处理</a-select-option
-              >
-              <a-select-option :value="TaskStatus.IN_PROGRESS"
-                >进行中</a-select-option
-              >
-              <a-select-option :value="TaskStatus.COMPLETED"
-                >已完成</a-select-option
-              >
+              <a-select-option :value="TaskStatus.PENDING">待处理</a-select-option>
+              <a-select-option :value="TaskStatus.IN_PROGRESS">进行中</a-select-option>
+              <a-select-option :value="TaskStatus.COMPLETED">已完成</a-select-option>
             </a-select>
           </a-form-item>
           <a-form-item label="负责人">
             <a-input v-model:value="formState.assignee" placeholder="负责人" />
           </a-form-item>
           <a-form-item label="截止时间">
-            <a-date-picker
-              v-model:value="formState.dueDateDayjs"
-              style="width: 100%"
-            />
+            <a-date-picker v-model:value="formState.dueDateDayjs" style="width: 100%" />
           </a-form-item>
         </a-form>
       </a-modal>
@@ -179,26 +134,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { useRouter } from "vue-router";
-import dayjs, { Dayjs } from "dayjs";
-import { Modal, message } from "ant-design-vue";
-import { useTaskStore } from "@/store/useTaskStore";
-import {
-  TaskPriority,
-  TaskStatus,
-  TaskResponsibility,
-  type Task,
-} from "@/types";
-import { PlusOutlined } from "@ant-design/icons-vue";
+import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
+import dayjs, { Dayjs } from 'dayjs';
+import { Modal, message } from 'ant-design-vue';
+import { useTaskStore } from '@/store/useTaskStore';
+import { TaskPriority, TaskStatus, TaskResponsibility, type Task } from '@/types';
+import { PlusOutlined } from '@ant-design/icons-vue';
 
 const router = useRouter();
 const taskStore = useTaskStore();
 
 // 筛选条件
-const statusFilter = ref("");
-const priorityFilter = ref("");
-const assigneeFilter = ref("");
+const statusFilter = ref('');
+const priorityFilter = ref('');
+const assigneeFilter = ref('');
 
 // 分页配置
 const pagination = ref({
@@ -214,45 +164,45 @@ const pagination = ref({
 // 表格列定义
 const columns = [
   {
-    title: "任务名称",
-    dataIndex: "title",
-    key: "title",
-    width: "25%",
+    title: '任务名称',
+    dataIndex: 'title',
+    key: 'title',
+    width: '25%',
   },
   {
-    title: "优先级",
-    dataIndex: "priority",
-    key: "priority",
-    width: "12%",
+    title: '优先级',
+    dataIndex: 'priority',
+    key: 'priority',
+    width: '12%',
   },
   {
-    title: "状态",
-    dataIndex: "status",
-    key: "status",
-    width: "10%",
+    title: '状态',
+    dataIndex: 'status',
+    key: 'status',
+    width: '10%',
   },
   {
-    title: "负责人",
-    dataIndex: "assignee",
-    key: "assignee",
-    width: "10%",
+    title: '负责人',
+    dataIndex: 'assignee',
+    key: 'assignee',
+    width: '10%',
   },
   {
-    title: "截止时间",
-    dataIndex: "dueDate",
-    key: "dueDate",
-    width: "12%",
+    title: '截止时间',
+    dataIndex: 'dueDate',
+    key: 'dueDate',
+    width: '12%',
   },
   {
-    title: "进度",
-    dataIndex: "progress",
-    key: "progress",
-    width: "15%",
+    title: '进度',
+    dataIndex: 'progress',
+    key: 'progress',
+    width: '15%',
   },
   {
-    title: "操作",
-    key: "action",
-    width: "16%",
+    title: '操作',
+    key: 'action',
+    width: '16%',
   },
 ];
 
@@ -281,39 +231,39 @@ const filteredTasks = computed(() => {
 const getPriorityColor = (priority: TaskPriority) => {
   switch (priority) {
     case TaskPriority.IMPORTANT_URGENT:
-      return "red";
+      return 'red';
     case TaskPriority.IMPORTANT_NOT_URGENT:
-      return "orange";
+      return 'orange';
     case TaskPriority.NOT_IMPORTANT_URGENT:
-      return "blue";
+      return 'blue';
     case TaskPriority.NOT_IMPORTANT_NOT_URGENT:
-      return "green";
+      return 'green';
     default:
-      return "default";
+      return 'default';
   }
 };
 
 const getStatusColor = (status: TaskStatus | string) => {
   switch (status) {
     case TaskStatus.PENDING:
-      return "orange";
+      return 'orange';
     case TaskStatus.IN_PROGRESS:
-      return "blue";
+      return 'blue';
     case TaskStatus.COMPLETED:
-      return "green";
+      return 'green';
     default:
-      return "default";
+      return 'default';
   }
 };
 
 const getStatusText = (status: TaskStatus | string) => {
   switch (status) {
     case TaskStatus.PENDING:
-      return "待处理";
+      return '待处理';
     case TaskStatus.IN_PROGRESS:
-      return "进行中";
+      return '进行中';
     case TaskStatus.COMPLETED:
-      return "已完成";
+      return '已完成';
     default:
       return status;
   }
@@ -322,13 +272,13 @@ const getStatusText = (status: TaskStatus | string) => {
 const getPriorityText = (priority: TaskPriority) => {
   switch (priority) {
     case TaskPriority.IMPORTANT_URGENT:
-      return "重要紧急";
+      return '重要紧急';
     case TaskPriority.IMPORTANT_NOT_URGENT:
-      return "重要不紧急";
+      return '重要不紧急';
     case TaskPriority.NOT_IMPORTANT_URGENT:
-      return "不重要紧急";
+      return '不重要紧急';
     case TaskPriority.NOT_IMPORTANT_NOT_URGENT:
-      return "不重要不紧急";
+      return '不重要不紧急';
     default:
       return String(priority);
   }
@@ -340,9 +290,9 @@ const applyFilters = () => {
 };
 
 const resetFilters = () => {
-  statusFilter.value = "";
-  priorityFilter.value = "";
-  assigneeFilter.value = "";
+  statusFilter.value = '';
+  priorityFilter.value = '';
+  assigneeFilter.value = '';
   pagination.value.current = 1;
 };
 
@@ -362,15 +312,15 @@ const isEditMode = ref(false);
 const editingTaskId = ref<number | null>(null);
 const formState = ref<{
   title: string;
-  priority: TaskPriority | "";
-  status: TaskStatus | "";
+  priority: TaskPriority | '';
+  status: TaskStatus | '';
   assignee: string;
   dueDateDayjs: Dayjs | null;
 }>({
-  title: "",
-  priority: "" as TaskPriority | "",
-  status: "" as TaskStatus | "",
-  assignee: "",
+  title: '',
+  priority: '' as TaskPriority | '',
+  status: '' as TaskStatus | '',
+  assignee: '',
   dueDateDayjs: null,
 });
 
@@ -378,10 +328,10 @@ const openCreateModal = () => {
   isEditMode.value = false;
   editingTaskId.value = null;
   formState.value = {
-    title: "",
-    priority: "" as TaskPriority | "",
-    status: "" as TaskStatus | "",
-    assignee: "",
+    title: '',
+    priority: '' as TaskPriority | '',
+    status: '' as TaskStatus | '',
+    assignee: '',
     dueDateDayjs: null,
   };
   isModalOpen.value = true;
@@ -407,12 +357,12 @@ const handleSave = () => {
     formState.value.status &&
     formState.value.assignee;
   if (!dataValid) {
-    message.warning("请完整填写表单");
+    message.warning('请完整填写表单');
     return;
   }
   const dueDate = formState.value.dueDateDayjs
-    ? formState.value.dueDateDayjs.format("YYYY-MM-DD")
-    : "";
+    ? formState.value.dueDateDayjs.format('YYYY-MM-DD')
+    : '';
   if (isEditMode.value && editingTaskId.value) {
     taskStore.updateTask(editingTaskId.value, {
       title: formState.value.title,
@@ -421,11 +371,11 @@ const handleSave = () => {
       assignee: formState.value.assignee,
       dueDate,
     });
-    message.success("任务已更新");
+    message.success('任务已更新');
   } else {
     taskStore.addTask({
       title: formState.value.title,
-      description: "",
+      description: '',
       priority: formState.value.priority as TaskPriority,
       status: formState.value.status as TaskStatus,
       responsibility: TaskResponsibility.RESPONSIBLE,
@@ -433,18 +383,18 @@ const handleSave = () => {
       members: [formState.value.assignee],
       dueDate,
     });
-    message.success("任务已创建");
+    message.success('任务已创建');
   }
   isModalOpen.value = false;
 };
 
 const confirmDelete = (task: Task) => {
   Modal.confirm({
-    title: "确定删除此任务吗？",
+    title: '确定删除此任务吗？',
     content: `任务：${task.title}`,
-    okText: "删除",
-    okType: "danger",
-    cancelText: "取消",
+    okText: '删除',
+    okType: 'danger',
+    cancelText: '取消',
     onOk: () => taskStore.deleteTask(task.id),
   });
 };

@@ -15,13 +15,13 @@
           <template #icon>
             <FilterOutlined />
           </template>
-          {{ onlyMyTasks ? "查看全部" : "只看我的" }}
+          {{ onlyMyTasks ? '查看全部' : '只看我的' }}
         </a-button>
         <a-button type="primary" style="margin-left: 8px" @click="toggleSort">
           <template #icon>
             <BarChartOutlined />
           </template>
-          {{ sortByProgressDesc ? "按进度升序" : "按进度降序" }}
+          {{ sortByProgressDesc ? '按进度升序' : '按进度降序' }}
         </a-button>
       </div>
     </div>
@@ -50,12 +50,8 @@
                 </a-button>
                 <template #overlay>
                   <a-menu>
-                    <a-menu-item key="edit" @click="openEdit(task)"
-                      >编辑</a-menu-item
-                    >
-                    <a-menu-item key="delete" @click="removeTask(task)"
-                      >删除</a-menu-item
-                    >
+                    <a-menu-item key="edit" @click="openEdit(task)">编辑</a-menu-item>
+                    <a-menu-item key="delete" @click="removeTask(task)">删除</a-menu-item>
                   </a-menu>
                 </template>
               </a-dropdown>
@@ -102,12 +98,8 @@
                 </a-button>
                 <template #overlay>
                   <a-menu>
-                    <a-menu-item key="edit" @click="openEdit(task)"
-                      >编辑</a-menu-item
-                    >
-                    <a-menu-item key="delete" @click="removeTask(task)"
-                      >删除</a-menu-item
-                    >
+                    <a-menu-item key="edit" @click="openEdit(task)">编辑</a-menu-item>
+                    <a-menu-item key="delete" @click="removeTask(task)">删除</a-menu-item>
                   </a-menu>
                 </template>
               </a-dropdown>
@@ -154,12 +146,8 @@
                 </a-button>
                 <template #overlay>
                   <a-menu>
-                    <a-menu-item key="edit" @click="openEdit(task)"
-                      >编辑</a-menu-item
-                    >
-                    <a-menu-item key="delete" @click="removeTask(task)"
-                      >删除</a-menu-item
-                    >
+                    <a-menu-item key="edit" @click="openEdit(task)">编辑</a-menu-item>
+                    <a-menu-item key="delete" @click="removeTask(task)">删除</a-menu-item>
                   </a-menu>
                 </template>
               </a-dropdown>
@@ -200,19 +188,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { useRouter } from "vue-router";
-import dayjs from "dayjs";
-import { useTaskStore } from "@/store/useTaskStore";
-import { TaskPriority, type Task } from "@/types";
-import {
-  FilterOutlined,
-  BarChartOutlined,
-  MoreOutlined,
-} from "@ant-design/icons-vue";
+import { ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
+import dayjs from 'dayjs';
+import { useTaskStore } from '@/store/useTaskStore';
+import { TaskPriority, type Task } from '@/types';
+import { FilterOutlined, BarChartOutlined, MoreOutlined } from '@ant-design/icons-vue';
 
 const router = useRouter();
-const selectedDate = ref(dayjs("2025-05-09"));
+const selectedDate = ref(dayjs('2025-05-09'));
 const taskStore = useTaskStore();
 
 const onlyMyTasks = ref(false);
@@ -221,28 +205,22 @@ const sortByProgressDesc = ref(true);
 const allTasksSortedFiltered = computed(() => {
   let result = taskStore.tasks.slice();
   if (onlyMyTasks.value) {
-    result = result.filter((t) => t.assignee === "谭满");
+    result = result.filter((t) => t.assignee === '谭满');
   }
   result.sort((a, b) =>
-    sortByProgressDesc.value ? b.progress - a.progress : a.progress - b.progress
+    sortByProgressDesc.value ? b.progress - a.progress : a.progress - b.progress,
   );
   return result;
 });
 
 const quadrantImportantUrgent = computed(() =>
-  allTasksSortedFiltered.value.filter(
-    (t) => t.priority === TaskPriority.IMPORTANT_URGENT
-  )
+  allTasksSortedFiltered.value.filter((t) => t.priority === TaskPriority.IMPORTANT_URGENT),
 );
 const quadrantImportantNotUrgent = computed(() =>
-  allTasksSortedFiltered.value.filter(
-    (t) => t.priority === TaskPriority.IMPORTANT_NOT_URGENT
-  )
+  allTasksSortedFiltered.value.filter((t) => t.priority === TaskPriority.IMPORTANT_NOT_URGENT),
 );
 const quadrantNotImportantUrgent = computed(() =>
-  allTasksSortedFiltered.value.filter(
-    (t) => t.priority === TaskPriority.NOT_IMPORTANT_URGENT
-  )
+  allTasksSortedFiltered.value.filter((t) => t.priority === TaskPriority.NOT_IMPORTANT_URGENT),
 );
 
 const toggleMyTasks = () => {
@@ -266,7 +244,7 @@ const removeTask = (task: Task) => {
 };
 
 const formatDue = (due: string) => {
-  if (!due) return "";
+  if (!due) return '';
   const d = dayjs(due);
   return `${d.month() + 1}月${d.date()}日`;
 };

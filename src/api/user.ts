@@ -1,4 +1,4 @@
-import myAxios from "@/request";
+import myAxios from '@/request';
 
 // 用户注册参数接口
 export interface UserRegisterParams {
@@ -30,8 +30,8 @@ export interface UserSearchParams {
  */
 export const userRegister = async (params: UserRegisterParams) => {
   return myAxios.request({
-    url: "/api/user/register",
-    method: "POST",
+    url: '/api/user/register',
+    method: 'POST',
     data: params,
   });
 };
@@ -42,8 +42,8 @@ export const userRegister = async (params: UserRegisterParams) => {
  */
 export const userLogin = async (params: UserLoginParams) => {
   return myAxios.request({
-    url: "/api/user/login",
-    method: "POST",
+    url: '/api/user/login',
+    method: 'POST',
     data: params,
   });
 };
@@ -54,8 +54,8 @@ export const userLogin = async (params: UserLoginParams) => {
  */
 export const userLogout = async (params: UserLogoutParams) => {
   return myAxios.request({
-    url: "/api/user/logout",
-    method: "POST",
+    url: '/api/user/logout',
+    method: 'POST',
     data: params,
   });
 };
@@ -65,8 +65,8 @@ export const userLogout = async (params: UserLogoutParams) => {
  */
 export const getCurrentUser = async () => {
   return myAxios.request({
-    url: "/api/user/current",
-    method: "GET",
+    url: '/api/user/current',
+    method: 'GET',
   });
 };
 
@@ -76,8 +76,8 @@ export const getCurrentUser = async () => {
  */
 export const searchUsers = async (username: UserSearchParams) => {
   return myAxios.request({
-    url: "/api/user/search",
-    method: "GET",
+    url: '/api/user/search',
+    method: 'GET',
     params: {
       username,
     },
@@ -90,12 +90,12 @@ export const searchUsers = async (username: UserSearchParams) => {
  */
 export const deleteUser = async (id: string) => {
   return myAxios.request({
-    url: "/api/user/delete",
-    method: "POST",
+    url: '/api/user/delete',
+    method: 'POST',
     data: id,
     // 关键点：要传递 JSON 格式的值
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
   });
 };

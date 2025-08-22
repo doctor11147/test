@@ -31,22 +31,10 @@
         <div class="chart-container">
           <div class="donut-chart">
             <div class="chart-segments">
-              <div
-                class="segment important-urgent"
-                style="--percentage: 30%"
-              ></div>
-              <div
-                class="segment important-not-urgent"
-                style="--percentage: 25%"
-              ></div>
-              <div
-                class="segment not-important-urgent"
-                style="--percentage: 15%"
-              ></div>
-              <div
-                class="segment not-important-not-urgent"
-                style="--percentage: 30%"
-              ></div>
+              <div class="segment important-urgent" style="--percentage: 30%"></div>
+              <div class="segment important-not-urgent" style="--percentage: 25%"></div>
+              <div class="segment not-important-urgent" style="--percentage: 15%"></div>
+              <div class="segment not-important-not-urgent" style="--percentage: 30%"></div>
             </div>
             <div class="chart-center">
               <div class="center-text">总计</div>
@@ -89,22 +77,13 @@
             <div class="header-cell">执行任务数</div>
             <div class="header-cell">完成率</div>
           </div>
-          <div
-            v-for="member in memberStats"
-            :key="member.name"
-            class="table-row"
-          >
+          <div v-for="member in memberStats" :key="member.name" class="table-row">
             <div class="table-cell">{{ member.name }}</div>
             <div class="table-cell">{{ member.taskCount }}</div>
             <div class="table-cell">
               <div class="completion-bar">
-                <div
-                  class="completion-fill"
-                  :style="{ width: member.completionRate + '%' }"
-                ></div>
-                <span class="completion-text"
-                  >{{ member.completionRate }}%</span
-                >
+                <div class="completion-fill" :style="{ width: member.completionRate + '%' }"></div>
+                <span class="completion-text">{{ member.completionRate }}%</span>
               </div>
             </div>
           </div>
@@ -134,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref } from 'vue';
 
 // 总任务完成进度
 const overallProgress = ref(75);
@@ -143,17 +122,17 @@ const totalTasks = ref(5);
 // 成员工作量统计
 const memberStats = ref([
   {
-    name: "谭满",
+    name: '谭满',
     taskCount: 8,
     completionRate: 80,
   },
   {
-    name: "张三",
+    name: '张三',
     taskCount: 5,
     completionRate: 60,
   },
   {
-    name: "李四",
+    name: '李四',
     taskCount: 3,
     completionRate: 50,
   },
@@ -161,19 +140,19 @@ const memberStats = ref([
 const currentTaskName = ref('撰写"教研活动计划"草案');
 const switchTask = () => {
   // 简单轮换数据示例
-  if (currentTaskName.value.includes("教研")) {
-    currentTaskName.value = "定制某某计划";
+  if (currentTaskName.value.includes('教研')) {
+    currentTaskName.value = '定制某某计划';
     memberStats.value = [
-      { name: "谭满", taskCount: 6, completionRate: 70 },
-      { name: "张三", taskCount: 2, completionRate: 40 },
-      { name: "李四", taskCount: 4, completionRate: 55 },
+      { name: '谭满', taskCount: 6, completionRate: 70 },
+      { name: '张三', taskCount: 2, completionRate: 40 },
+      { name: '李四', taskCount: 4, completionRate: 55 },
     ];
   } else {
     currentTaskName.value = '撰写"教研活动计划"草案';
     memberStats.value = [
-      { name: "谭满", taskCount: 8, completionRate: 80 },
-      { name: "张三", taskCount: 5, completionRate: 60 },
-      { name: "李四", taskCount: 3, completionRate: 50 },
+      { name: '谭满', taskCount: 8, completionRate: 80 },
+      { name: '张三', taskCount: 5, completionRate: 60 },
+      { name: '李四', taskCount: 3, completionRate: 50 },
     ];
   }
 };
@@ -182,10 +161,10 @@ const switchTask = () => {
 const overdueTasks = ref([
   {
     id: 1,
-    taskName: "定制某某计划",
-    responsiblePerson: "谭满",
-    deadline: "5月11日",
-    overdueDays: "2天",
+    taskName: '定制某某计划',
+    responsiblePerson: '谭满',
+    deadline: '5月11日',
+    overdueDays: '2天',
   },
 ]);
 </script>
